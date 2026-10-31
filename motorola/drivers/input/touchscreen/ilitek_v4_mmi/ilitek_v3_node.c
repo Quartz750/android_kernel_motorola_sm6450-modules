@@ -4077,6 +4077,30 @@ static ssize_t gesture_store(struct device *dev,
 	return err;
 }
 
+static ssize_t double_tap_enabled_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", !!ilits->ges_sym.double_tap);
+}
+
+static ssize_t double_tap_enabled_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	if (buf[0] != '0') {
+		ilits->ges_sym.double_tap = DOUBLE_TAP;
+		ilits->sys_gesture_type |= 0x04;
+	} else {
+		ilits->ges_sym.double_tap = OFF;
+		ilits->sys_gesture_type &= 0xFB;
+	}
+	ili_gesture_state_switch();
+	ILI_INFO("double tap %s, sys_gesture_type=%d, should_enable_gesture=%d\n",
+		ilits->ges_sym.double_tap ? "enable" : "disable",
+		ilits->sys_gesture_type, ilits->should_enable_gesture);
+	return count;
+}
+static DEVICE_ATTR_RW(double_tap_enabled);
+
 #if defined (ILI_STOWED_MODE_EN) && defined (ILI_SENSOR_EN)
 static ssize_t stowed_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
@@ -4351,6 +4375,7 @@ static struct device_attribute touchscreen_attributes[] = {
 #ifdef ILI_DOUBLE_TAP_CTRL
 	__ATTR(gesture, S_IRUGO | S_IWUSR | S_IWGRP, gesture_show, gesture_store),
 	__ATTR(gesture_type_dbg, S_IRUGO | S_IWUSR | S_IWGRP, gesture_type_dbg_show, gesture_type_dbg_store),
+	__ATTR_RW(double_tap_enabled),
 #endif
 #if defined (ILI_STOWED_MODE_EN) && defined (ILI_SENSOR_EN)
 	__ATTR(stowed, S_IRUGO | S_IWUSR | S_IWGRP, stowed_show, stowed_store),
