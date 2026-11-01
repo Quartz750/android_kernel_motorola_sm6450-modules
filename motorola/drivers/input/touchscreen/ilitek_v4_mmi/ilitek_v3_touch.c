@@ -2336,7 +2336,7 @@ void ili_report_gesture_mode(u8 *buf, int len)
 
 	}
 
-#ifdef ILI_SENSOR_EN
+#if defined(ILI_SENSOR_EN) && !defined(ILI_DOUBLE_TAP_CTRL)
         input_report_abs(ilits->sensor_pdata->input_sensor_dev, ABS_X, gc->pos_start.x/ilits->resolution_boost);
         input_report_abs(ilits->sensor_pdata->input_sensor_dev, ABS_Y, gc->pos_start.y/ilits->resolution_boost);
 #endif
