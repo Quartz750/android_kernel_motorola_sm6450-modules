@@ -1059,6 +1059,9 @@ void cts_report_palm_event(struct cts_platform_data *pdata)
 int cts_plat_process_touch_gesture_msg(struct cts_platform_data *pdata,
         struct cts_device_touch_msg *msgs, int num)
 {
+#ifdef CONFIG_BOARD_USES_DOUBLE_TAP_CTRL
+    return 0;
+#else
     struct chipone_ts_data *cts_data;
     struct input_dev *input_dev;
     int i;
@@ -1212,6 +1215,7 @@ int cts_plat_process_touch_gesture_msg(struct cts_platform_data *pdata,
 #endif
 
     return 0;
+#endif
 }
 #endif
 
