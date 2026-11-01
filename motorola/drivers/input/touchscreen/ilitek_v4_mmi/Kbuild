@@ -4,6 +4,9 @@ EXTRA_CFLAGS += -I$(KERNEL_SRC)/../sm6450-modules/motorola/include \
 		-I$(KERNEL_SRC)/../sm6450-modules/motorola/drivers/input/touchscreen/ilitek_v4_mmi \
 		-I$(KERNEL_SRC)/../sm6450-modules/motorola/drivers/input/touchscreen/ilitek_v4_mmi/firmware
 
+CONFIG_BOARD_USES_DOUBLE_TAP_CTRL ?= y
+CONFIG_INPUT_ILI_ENABLE_DOUBLE_TAP ?= y
+
 ifeq ($(filter m y, $(CONFIG_TOUCHSCREEN_ILITEK_CHIPSET)),)
 	obj-m += ilitek_v4_mmi.o
 endif
