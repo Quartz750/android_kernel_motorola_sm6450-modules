@@ -3565,7 +3565,6 @@ static ssize_t double_tap_enabled_store(struct device *dev,
 
         return count;
 }
-static DEVICE_ATTR_RW(double_tap_enabled);
 #endif
 
 #ifdef CTS_STOWED_MODE_EN

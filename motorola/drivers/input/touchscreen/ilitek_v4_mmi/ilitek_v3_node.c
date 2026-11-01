@@ -4099,7 +4099,6 @@ static ssize_t double_tap_enabled_store(struct device *dev,
 		ilits->sys_gesture_type, ilits->should_enable_gesture);
 	return count;
 }
-static DEVICE_ATTR_RW(double_tap_enabled);
 
 #if defined (ILI_STOWED_MODE_EN) && defined (ILI_SENSOR_EN)
 static ssize_t stowed_show(struct device *dev,
